@@ -1,4 +1,4 @@
-package br.com.study.collections;
+package br.com.study.data_structure;
 
 public class ListSort {
 
