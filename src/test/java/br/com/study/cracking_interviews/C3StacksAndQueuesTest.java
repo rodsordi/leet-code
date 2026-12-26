@@ -8,13 +8,13 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
-class C3_StacksAndQueuesTest {
+class C3StacksAndQueuesTest {
 
-    private C3_StacksAndQueues c3StacksAndQueues;
+    private C3StacksAndQueues c3StacksAndQueues;
 
     @BeforeEach
     void beforeEach() {
-        c3StacksAndQueues = new C3_StacksAndQueues();
+        c3StacksAndQueues = new C3StacksAndQueues();
     }
 
     @Test

@@ -5,32 +5,32 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class BinaryTreeTest {
+class BinarySearchTreeTest {
 
-    private BinaryTree binaryTree;
+    private BinarySearchTree binarySearchTree;
 
     private final int[] example = new int[]{5, 3, 8, 9, 1, 2, 4, 6, 7};
 
     @BeforeEach
     void beforeEach() {
-        binaryTree = new BinaryTree();
+        binarySearchTree = new BinarySearchTree();
     }
 
     @Test
     void build123() {
         // Given
-        binaryTree.build123();
+        binarySearchTree.build123();
         // Then
-        assertThat(binaryTree.printTree())
+        assertThat(binarySearchTree.printTree())
                 .isEqualTo("1 2 3");
     }
 
     @Test
     void size() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // When
-        var actual = binaryTree.getSize();
+        var actual = binarySearchTree.getSize();
         // Then
         assertThat(actual)
                 .isEqualTo(9);
@@ -39,9 +39,9 @@ class BinaryTreeTest {
     @Test
     void depth() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // When
-        var actual = binaryTree.getMaxDepth();
+        var actual = binarySearchTree.getMaxDepth();
         // Then
         assertThat(actual)
                 .isEqualTo(4);
@@ -50,9 +50,9 @@ class BinaryTreeTest {
     @Test
     void minValue() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // When
-        var actual = binaryTree.getMinValue();
+        var actual = binarySearchTree.getMinValue();
         // Then
         assertThat(actual)
                 .isEqualTo(1);
@@ -61,45 +61,45 @@ class BinaryTreeTest {
     @Test
     void printTree() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // Then
-        assertThat(binaryTree.printTree())
+        assertThat(binarySearchTree.printTree())
                 .isEqualTo("1 2 3 4 5 6 7 8 9");
     }
 
     @Test
     void printPostorder() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // Then
-        assertThat(binaryTree.printPostorder())
+        assertThat(binarySearchTree.printPostorder())
                 .isEqualTo("2 1 4 3 7 6 9 8 5");
     }
 
     @Test
     void hasPathSum1() {
         // Given
-        binaryTree.build(1, 2, 3, 4, 5);
+        binarySearchTree.build(1, 2, 3, 4, 5);
         // Then
-        assertThat(binaryTree.hasPathSum(15))
+        assertThat(binarySearchTree.hasPathSum(15))
                 .isTrue();
     }
 
     @Test
     void hasPathSum2() {
         // Given
-        binaryTree.build(2, 3, 1);
+        binarySearchTree.build(2, 3, 1);
         // Then
-        assertThat(binaryTree.hasPathSum(3))
+        assertThat(binarySearchTree.hasPathSum(3))
                 .isTrue();
     }
 
     @Test
     void printPaths() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // Then
-        assertThat(binaryTree.printPaths())
+        assertThat(binarySearchTree.printPaths())
                 .contains("5 3 1 2")
                 .contains("5 3 4")
                 .contains("5 8 9")
@@ -109,46 +109,46 @@ class BinaryTreeTest {
     @Test
     void mirror() {
         // Given
-        binaryTree.build(example);
+        binarySearchTree.build(example);
         // When
-        binaryTree.mirror();
+        binarySearchTree.mirror();
         // Then
-        assertThat(binaryTree.printTree())
+        assertThat(binarySearchTree.printTree())
                 .isEqualTo("9 8 7 6 5 4 3 2 1");
     }
 
     @Test
     void doubleTree() {
         // Given
-        binaryTree.build123();
+        binarySearchTree.build123();
         // When
-        binaryTree.doubleTree();
+        binarySearchTree.doubleTree();
         // Then
-        assertThat(binaryTree.printTree())
+        assertThat(binarySearchTree.printTree())
                 .isEqualTo("1 1 2 2 3 3");
     }
 
     @Test
     void sameTree1() {
         // Given
-        binaryTree.build123();
+        binarySearchTree.build123();
         // And
-        var other = new BinaryTree();
+        var other = new BinarySearchTree();
         other.build123();
         // Then
-        assertThat(binaryTree.sameTree(other))
+        assertThat(binarySearchTree.sameTree(other))
                 .isTrue();
     }
 
     @Test
     void sameTree2() {
         // Given
-        binaryTree.build123();
+        binarySearchTree.build123();
         // And
-        var other = new BinaryTree();
+        var other = new BinarySearchTree();
         other.build(example);
         // Then
-        assertThat(binaryTree.sameTree(other))
+        assertThat(binarySearchTree.sameTree(other))
                 .isFalse();
     }
 

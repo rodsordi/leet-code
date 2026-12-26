@@ -7,13 +7,13 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class C2_LinkedListTest {
+class C2LinkedListTest {
 
-    private C2_LinkedList c2LinkedList;
+    private C2LinkedList c2LinkedList;
 
     @BeforeEach
     void beforeEach() {
-        c2LinkedList = new C2_LinkedList();
+        c2LinkedList = new C2LinkedList();
     }
 
     @Test

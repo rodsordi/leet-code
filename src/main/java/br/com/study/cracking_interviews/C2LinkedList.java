@@ -4,7 +4,7 @@ import br.com.study.data_structure.LinkedList;
 
 import java.util.List;
 
-public class C2_LinkedList {
+public class C2LinkedList {
 
     private LinkedList linkedList;
 

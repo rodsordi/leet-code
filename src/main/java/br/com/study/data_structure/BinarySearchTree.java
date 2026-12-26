@@ -1,9 +1,10 @@
 package br.com.study.data_structure;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
-public class BinaryTree {
+public class BinarySearchTree {
 
     private Node root;
 
@@ -16,6 +17,20 @@ public class BinaryTree {
     public void build(int... ints) {
         for (var data : ints)
             insert(data);
+    }
+
+    public void buildMinimalTree(int[] ints) {
+        buildMinimalTree(ints, 0, ints.length - 1);
+    }
+
+    private void buildMinimalTree(int[] ints, int start, int end) {
+        if (start > end)
+            return;
+        int size = end - start;
+        int middle = start + (size / 2);
+        insert(ints[middle]);
+        buildMinimalTree(ints, start, middle - 1);
+        buildMinimalTree(ints, middle + 1, end);
     }
 
     public void insert(int data) {
@@ -162,7 +177,7 @@ public class BinaryTree {
         node.left.left = aux;
     }
 
-    public boolean sameTree(BinaryTree other) {
+    public boolean sameTree(BinarySearchTree other) {
         return sameTree(root, other.root);
     }
 
@@ -177,19 +192,48 @@ public class BinaryTree {
                 sameTree(node.right, other.right);
     }
 
-//    public boolean isBST() {
-//        return isBST(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
-//    }
+    public int getHeight() {
+        var layer = new ArrayList<Node>();
+        layer.add(root);
+        return getHeight(layer, 0);
+    }
 
-//    private boolean isBST(Node node, int min, int max) {
-//        if (node == null)
-//            return true;
-//        else if ((node.left != null && node.left.data > node.data) ||
-//                (node.right != null && node.right.data > node.data))
-//            return false;
-//        else
-//            return isBST(node.left) && isBST(node.right);
-//    }
+    private int getHeight(List<Node> layer, int height) {
+        if (layer.isEmpty())
+            return height;
+        var nextLayer = new ArrayList<Node>();
+        for (var node : layer) {
+            if (node.left != null)
+                nextLayer.add(node.left);
+            if (node.right != null)
+                nextLayer.add(node.right);
+        }
+        return getHeight(nextLayer, height + 1);
+    }
+
+    public List<LinkedList<Integer>> getLinkedListByDepth() {
+        var layer = new LinkedList<Node>();
+        layer.add(root);
+        return getLinkedListByDepth(new ArrayList<>(), layer);
+    }
+
+    private List<LinkedList<Integer>> getLinkedListByDepth(List<LinkedList<Integer>> linkedLists, LinkedList<Node> layer) {
+        if (layer.isEmpty())
+            return linkedLists;
+        var currentIntLayer = new LinkedList<Integer>();
+        var nextLayer = new LinkedList<Node>();
+        Node current = layer.poll();
+        while (current != null) {
+            currentIntLayer.add(current.data);
+            if (current.left != null)
+                nextLayer.add(current.left);
+            if (current.right != null)
+                nextLayer.add(current.right);
+            current = layer.poll();
+        }
+        linkedLists.add(currentIntLayer);
+        return getLinkedListByDepth(linkedLists, nextLayer);
+    }
 
     public static class Node {
         public final int data;

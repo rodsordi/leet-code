@@ -5,7 +5,7 @@ import br.com.study.data_structure.cutom.StackWithMin;
 import br.com.study.data_structure.cutom.ThreeStacks1Array;
 
 
-public class C3_StacksAndQueues {
+public class C3StacksAndQueues {
 
     /**
      * Three in One: Describe how you could use a single array to implement three stacks.
@@ -30,7 +30,7 @@ public class C3_StacksAndQueues {
      * FOLLOW UP
      * Implement a function popAt( int index) which performs a pop operation on a specific sub-stack.
      * problem: 111
-     * solution:
+     * solution: 245
      */
     public SetOfStacks stackOfPlates(int threshould) {
         return new SetOfStacks(threshould);
